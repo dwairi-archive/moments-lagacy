@@ -7,7 +7,7 @@ const Stack = createStackNavigator();
 const HomeStack = () => {
     return (
         <Stack.Navigator>
-            <Stack.Screen name="NewsFeedScreen" component={NewsFeedScreen}/>
+            <Stack.Screen name="NewsFeedScreen" component={NewsFeedScreen} options={{title: 'Moments'}}/>
         </Stack.Navigator>
     );
 };

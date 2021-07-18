@@ -1,13 +1,14 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
+import NewPostInput from '../components/NewsFeedScreen/NewPostInput';
 
 
-const HomeScreen = ({navigation, route}) => {
+const NewsFeedScreen = ({navigation, route}) => {
     return (
-        <View style={{justifyContent: 'center', alignItems: 'center', flex: 1}}>
-            <Text>Home Screen</Text>
-        </View>
+        <ScrollView>
+            <NewPostInput />
+        </ScrollView>
     );
 };
 
-export default HomeScreen;
+export default NewsFeedScreen;
