@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import NewPostInput from '../components/NewsFeedScreen/NewPostInput';
+import NewPostButton from '../components/NewsFeedScreen/NewPostButton';
 
 
 const NewsFeedScreen = ({navigation, route}) => {
     return (
         <ScrollView>
-            <NewPostInput />
+            <NewPostButton />
         </ScrollView>
     );
 };
