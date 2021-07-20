@@ -20,15 +20,15 @@ const NewPostButton = props => {
 
 const styles = StyleSheet.create({
     container: {
-        minHeight: 55,
-        maxHeight: 200,
-        height: '10%',
+        //minHeight: 55,
+        //maxHeight: 200,
+        //height: 100,
         width: '100%',
         alignSelf: 'center',
         alignItems: 'center',
         borderBottomWidth: 1,
         borderColor: '#ddd',
-        flexDirection: 'row'
+        flexDirection: 'row',
     },
     input: {
         width: '100%',
