@@ -7,7 +7,7 @@ const PostHeader = props => {
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <ProfilePictureRounded width={40} height={40} />
-            <AppText>{props.name}</AppText>
+            <AppText b>{props.name}</AppText>
         </View>
     );
 };

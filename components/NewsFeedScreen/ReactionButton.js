@@ -4,13 +4,13 @@ import { View, StyleSheet } from 'react-native';
 import AppText from '../shared/AppText';
 
 const ReactionButton = props => {
-    
+
     const { iconName, label } = props;
 
     return (
         <View style={styles.reactionBtn}>
             <FontAwesome name={iconName} size={20} />
-            <AppText outerViewStyle={{ paddingHorizontal: 5 }}>{label}</AppText>
+            <AppText b outerViewStyle={{ paddingHorizontal: 5 }}>{label}</AppText>
         </View>
     );
 };
