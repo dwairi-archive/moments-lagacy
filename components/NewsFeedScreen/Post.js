@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Image } from 'react-native';
 import AppText from '../shared/AppText';
 import PostHeader from './PostHeader';
 import ReactionButton from './ReactionButton';
@@ -12,6 +12,7 @@ const Post = props => {
         <View style={styles.container}>
             <PostHeader name='Laura Kane' />
             <AppText outerViewStyle={{ padding: 10 }}>{body}</AppText>
+            <Image source={require('../../assets/p1.jpg')} style={{ width: '100%', height: 250}} />
             <View style={styles.reactionsBar}>
                 <ReactionButton iconName='heart-o' label='Like' />
                 <ReactionButton iconName='comment-o' label='Comment' />

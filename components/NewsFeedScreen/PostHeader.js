@@ -1,15 +1,29 @@
+import { SimpleLineIcons } from '@expo/vector-icons';
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import AppText from '../shared/AppText';
 import ProfilePictureRounded from '../shared/ProfilePictureRounded';
 
 const PostHeader = props => {
     return (
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <ProfilePictureRounded width={40} height={40} />
-            <AppText b>{props.name}</AppText>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingRight: 15 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <ProfilePictureRounded width={40} height={40} />
+                <View>
+                    <AppText b>{props.name}</AppText>
+                    <AppText style={styles.time}>3h</AppText>
+                </View>
+            </View>
+            <SimpleLineIcons name='options' size={16}/>
         </View>
     );
 };
+
+const styles = StyleSheet.create({
+    time: {
+        fontSize: 11,
+        fontWeight: '300'
+    }
+});
 
 export default PostHeader;

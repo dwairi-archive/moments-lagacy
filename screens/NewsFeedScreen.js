@@ -20,6 +20,7 @@ const NewsFeedScreen = ({ navigation, route }) => {
             ListHeaderComponent={NewPostButton}
             ListHeaderComponentStyle={{ flex: 1, marginBottom: 5 }}
             ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+            showsVerticalScrollIndicator={false}
         />
     );
 };
