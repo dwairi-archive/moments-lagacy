@@ -1,3 +1,4 @@
+import { useTheme } from '@react-navigation/native';
 import React, { useLayoutEffect, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -11,18 +12,19 @@ const NewPostScreen = ({ navigation, route }) => {
 
     const [postBody, setPostBody] = useState('');
     const dispatch = useDispatch();
-
+    const { colors } = useTheme();
+    const styles = getStyles(colors);
     useLayoutEffect(() => {
         navigation.setOptions({
             headerRight: () => (
                 <HeaderButtons HeaderButtonComponent={CustomHeaderButton}>
                     <Item
                         title='Post'
+                        disabled={postBody.trim().length === 0}
                         onPress={() => {
                             dispatch(publishPost(postBody));
                             navigation.goBack()
                         }}
-                        disabled={postBody.trim().length === 0}
                     />
                 </HeaderButtons>
             )
@@ -34,6 +36,7 @@ const NewPostScreen = ({ navigation, route }) => {
             <TextInput
                 style={styles.input}
                 placeholder="What's on your mind?"
+                placeholderTextColor={colors.border}
                 multiline={true}
                 onChangeText={setPostBody}
                 value={postBody}
@@ -43,9 +46,10 @@ const NewPostScreen = ({ navigation, route }) => {
 
 };
 
-const styles = StyleSheet.create({
+const getStyles = colors => StyleSheet.create({
     input: {
         flex: 1,
+        color: colors.text,
         width: '95%',
         marginTop: 10,
         alignSelf: 'center',

@@ -1,4 +1,4 @@
-import { NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { enableScreens } from 'react-native-screens';
@@ -20,7 +20,7 @@ export default function App() {
 
   return (
     <Provider store={store}>
-      <NavigationContainer>
+      <NavigationContainer theme={DarkTheme}>
         <StatusBar style='auto' />
         <NewsFeedStack />
       </NavigationContainer>

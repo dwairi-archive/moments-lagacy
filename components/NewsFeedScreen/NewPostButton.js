@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import AppText from '../shared/AppText';
@@ -7,7 +7,8 @@ import ProfilePictureRounded from '../shared/ProfilePictureRounded';
 const NewPostButton = props => {
 
     const navigation = useNavigation();
-
+    const { colors } = useTheme();
+    const styles = getStyles(colors);
     return (
         <View style={styles.container}>
             <ProfilePictureRounded width={40} height={40} />
@@ -18,17 +19,17 @@ const NewPostButton = props => {
     );
 };
 
-const styles = StyleSheet.create({
+const getStyles = colors => StyleSheet.create({
     container: {
-        //minHeight: 55,
-        //maxHeight: 200,
-        //height: 100,
+        backgroundColor: colors.card,
         width: '100%',
+        paddingVertical: 8,
         alignSelf: 'center',
         alignItems: 'center',
         borderBottomWidth: 1,
-        borderColor: '#ddd',
+        // borderColor: colors.border,
         flexDirection: 'row',
+        marginBottom: 15
     },
     input: {
         width: '100%',

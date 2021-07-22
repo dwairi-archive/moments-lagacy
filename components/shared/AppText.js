@@ -1,11 +1,13 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTheme } from "@react-navigation/native";
 
 const AppText = props => {
 
     const { children, style, outerViewStyle, b, h1, h2, h3 } = props;
-    const styles = getStyles(b, h1, h2, h3);
-
+    const { colors } = useTheme();
+    const styles = getStyles(colors.text, b, h1, h2, h3);
+    console.log(colors)
     return (
         <View style={outerViewStyle}>
             <Text style={{ ...styles.text, ...style }}>{children}</Text>
@@ -14,8 +16,9 @@ const AppText = props => {
 
 };
 
-const getStyles = (b, h1, h2, h3) => StyleSheet.create({
+const getStyles = (color, b, h1, h2, h3) => StyleSheet.create({
     text: {
+        color: color,
         fontSize: h1 ? 20 : h2 ? 18 : h3 ? 16 : 14,
         fontWeight: b ? 'bold' : 'normal'
     }
