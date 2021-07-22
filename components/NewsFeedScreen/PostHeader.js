@@ -11,7 +11,7 @@ const PostHeader = props => {
                 <ProfilePictureRounded width={40} height={40} />
                 <View>
                     <AppText b>{props.name}</AppText>
-                    <AppText style={styles.time}>3h</AppText>
+                    <AppText style={styles.time}>{props.createdAt.toString()}</AppText>
                 </View>
             </View>
             <SimpleLineIcons name='options' size={16}/>

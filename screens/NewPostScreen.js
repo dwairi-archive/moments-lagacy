@@ -1,20 +1,33 @@
-import React, { useLayoutEffect } from 'react';
-import { StyleSheet, TextInput} from 'react-native';
+import React, { useLayoutEffect, useState } from 'react';
+import { StyleSheet, TextInput } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { HeaderButtons, Item } from 'react-navigation-header-buttons';
+import { useDispatch } from 'react-redux';
 import CustomHeaderButton from '../components/shared/CustomHeaderButton';
+import { publishPost } from '../store/actions/PostActions/publishPost';
+
 
 const NewPostScreen = ({ navigation, route }) => {
+
+    const [postBody, setPostBody] = useState('');
+    const dispatch = useDispatch();
 
     useLayoutEffect(() => {
         navigation.setOptions({
             headerRight: () => (
                 <HeaderButtons HeaderButtonComponent={CustomHeaderButton}>
-                    <Item title='Post' />
+                    <Item
+                        title='Post'
+                        onPress={() => {
+                            dispatch(publishPost(postBody));
+                            navigation.goBack()
+                        }}
+                        disabled={postBody.trim().length === 0}
+                    />
                 </HeaderButtons>
             )
         });
-    }, [navigation, route]);
+    }, [postBody]);
 
     return (
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
@@ -22,6 +35,8 @@ const NewPostScreen = ({ navigation, route }) => {
                 style={styles.input}
                 placeholder="What's on your mind?"
                 multiline={true}
+                onChangeText={setPostBody}
+                value={postBody}
             />
         </ScrollView>
     );

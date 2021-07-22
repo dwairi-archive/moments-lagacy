@@ -6,13 +6,13 @@ import ReactionButton from './ReactionButton';
 
 const Post = props => {
 
-    const { body } = props;
+    const { body, createdAt } = props;
 
     return (
         <View style={styles.container}>
-            <PostHeader name='Laura Kane' />
+            <PostHeader name='Laura Kane' createdAt={createdAt}/>
             <AppText outerViewStyle={{ padding: 10 }}>{body}</AppText>
-            <Image source={require('../../assets/p1.jpg')} style={{ width: '100%', height: 250}} />
+            {/* <Image source={require('../../assets/p1.jpg')} style={{ width: '100%', height: 250}} /> */}
             <View style={styles.reactionsBar}>
                 <ReactionButton iconName='heart-o' label='Like' />
                 <ReactionButton iconName='comment-o' label='Comment' />
