@@ -20,7 +20,7 @@ export default function App() {
 
   return (
     <Provider store={store}>
-      <NavigationContainer theme={DarkTheme}>
+      <NavigationContainer theme={DefaultTheme}>
         <StatusBar style='auto' />
         <NewsFeedStack />
       </NavigationContainer>
