@@ -5,7 +5,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { HeaderButtons, Item } from 'react-navigation-header-buttons';
 import { useDispatch } from 'react-redux';
 import CustomHeaderButton from '../components/shared/CustomHeaderButton';
-import { publishPost } from '../store/actions/PostActions/publishPost';
+import { publishPost } from '../store/actions/postActions/publishPost';
 
 
 const NewPostScreen = ({ navigation, route }) => {

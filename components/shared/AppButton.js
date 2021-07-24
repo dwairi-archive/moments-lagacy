@@ -11,7 +11,7 @@ const AppButton = props => {
     const styles = getStyles(colors, titleSize);
 
     return (
-        <TouchableOpacity style={{ ...styles.container, ...style }}>
+        <TouchableOpacity style={{ ...styles.container, ...style }} onPress={onPress}>
             <AppText c b style={styles.title}>{title}</AppText>
         </TouchableOpacity>
     );

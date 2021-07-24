@@ -7,13 +7,15 @@ import { applyMiddleware, combineReducers, createStore } from 'redux';
 import NewsFeedStack from './navigation/NewsFeedStack';
 import PostReducer from './store/reducers/PostReducer';
 import ReduxThunk from 'redux-thunk';
+import UserReducer from "./store/reducers/UserReducer";
 
 enableScreens();
 
 export default function App() {
 
   const rootReducer = combineReducers({
-    posts: PostReducer
+      posts: PostReducer,
+      user: UserReducer
   });
 
   const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
@@ -21,8 +23,8 @@ export default function App() {
   return (
     <Provider store={store}>
       <NavigationContainer theme={DefaultTheme}>
-        <StatusBar style='auto' />
-        <NewsFeedStack />
+          <StatusBar style='auto'/>
+          <NewsFeedStack />
       </NavigationContainer>
     </Provider>
   );

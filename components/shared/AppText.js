@@ -7,7 +7,6 @@ const AppText = props => {
     const { children, style, outerViewStyle, b, c, h1, h2, h3 } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors.text, b, c, h1, h2, h3);
-    console.log(colors)
     return (
         <View style={outerViewStyle}>
             <Text style={{ ...styles.text, ...style }}>{children}</Text>

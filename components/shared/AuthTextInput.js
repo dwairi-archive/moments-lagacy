@@ -5,14 +5,18 @@ import AppText from './AppText';
 
 const AuthTextInput = props => {
 
-    const { label } = props;
+    const { label, onChangeText, value } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors);
 
     return (
         <View style={styles.container}>
             <AppText style={styles.label}>{label}</AppText>
-            <TextInput style={styles.input} />
+            <TextInput
+                style={styles.input}
+                onChangeText={onChangeText}
+                value={value}
+            />
         </View>
     );
 };
@@ -23,13 +27,15 @@ const getStyles = colors => StyleSheet.create({
     },
     label: {
         fontSize: 16,
+        fontWeight: '500',
         left: 5
     },
     input: {
         backgroundColor: colors.card,
         color: colors.text,
+        fontSize: 16,
         width: '100%',
-        height: 40,
+        height: 47,
         padding: 5,
         borderWidth: 1,
         borderColor: colors.border,
