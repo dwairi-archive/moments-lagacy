@@ -3,7 +3,7 @@ import { View, FlatList } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import NewPostButton from '../components/NewsFeedScreen/NewPostButton';
 import Post from '../components/NewsFeedScreen/Post';
-import { fetchPosts } from '../store/actions/PostActions/fetchPosts';
+import { fetchPosts } from '../store/actions/postActions/fetchPosts';
 
 const renderPosts = (item) => <Post body={item.item.body} createdAt={item.item.createdAt} />;
 
