@@ -8,6 +8,7 @@ import NewsFeedStack from './navigation/NewsFeedStack';
 import PostReducer from './store/reducers/PostReducer';
 import ReduxThunk from 'redux-thunk';
 import UserReducer from "./store/reducers/UserReducer";
+import TokensReducer from "./store/reducers/TokensReducer";
 
 enableScreens();
 
@@ -15,7 +16,8 @@ export default function App() {
 
   const rootReducer = combineReducers({
       posts: PostReducer,
-      user: UserReducer
+      user: UserReducer,
+      tokens: TokensReducer
   });
 
   const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
