@@ -31,7 +31,9 @@ const SignUpScreen = ({ navigation, route }) => {
                 <AppButton
                     title='Create Account'
                     titleSize={16}
-                    onPress={() => dispatch(registerUser({firstName, lastName, email, password}))}/>
+                    onPress={() => navigation.navigate("ConfirmEmailScreen")}
+                    //onPress={() => dispatch(registerUser({firstName, lastName, email, password}))}
+                />
                 {KeyboardView()}
             </SafeAreaView>
         </ScrollView>
