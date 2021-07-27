@@ -6,11 +6,11 @@ import Validation from './Validation';
 
 const AuthTextInput = props => {
 
-    const { label, onChangeText, value, secure, validationMsg, validationTest } = props;
+    const { label, onChangeText, value, secure, validationMsg, validationTest, keyboardType } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors);
 
-    const [blured, setBlured] = useState(false);
+    const [blurred, setBlurred] = useState(false);
 
     return (
         <View style={styles.container}>
@@ -20,9 +20,11 @@ const AuthTextInput = props => {
                 onChangeText={onChangeText}
                 value={value}
                 secureTextEntry={secure}
-                onBlur={() => setBlured(true)}
+                onBlur={() => setBlurred(true)}
+                keyboardType={keyboardType}
+                autoCapitalize='none'
             />
-            {blured && <Validation message={validationMsg} validationTest={validationTest} value={value} />}
+            {blurred && <Validation message={validationMsg} validationTest={validationTest} value={value} />}
         </View>
     );
 };
