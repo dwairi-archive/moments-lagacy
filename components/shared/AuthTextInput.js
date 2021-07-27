@@ -1,13 +1,16 @@
 import { useTheme } from '@react-navigation/native';
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, TextInput } from 'react-native';
 import AppText from './AppText';
+import Validation from './Validation';
 
 const AuthTextInput = props => {
 
-    const { label, onChangeText, value } = props;
+    const { label, onChangeText, value, secure, validationMsg, validationTest } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors);
+
+    const [blured, setBlured] = useState(false);
 
     return (
         <View style={styles.container}>
@@ -16,14 +19,18 @@ const AuthTextInput = props => {
                 style={styles.input}
                 onChangeText={onChangeText}
                 value={value}
+                secureTextEntry={secure}
+                onBlur={() => setBlured(true)}
             />
+            {blured && <Validation message={validationMsg} validationTest={validationTest} value={value} />}
         </View>
     );
 };
 
+
 const getStyles = colors => StyleSheet.create({
     container: {
-        marginVertical: 10
+        marginVertical: 5
     },
     label: {
         fontSize: 16,
@@ -43,7 +50,8 @@ const getStyles = colors => StyleSheet.create({
         shadowOpacity: 0.08,
         shadowRadius: 1,
         shadowOffset: { width: 0, height: 2 },
-        elevation: 1
+        elevation: 1,
+        marginTop: 4
     },
 });
 
