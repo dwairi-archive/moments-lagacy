@@ -5,12 +5,14 @@ import OAuthOption from './OAuthOption';
 
 
 const OAuthOptions = props => {
+
+    const {icon1, icon2, title} = props;
     return (
         <View>
-            <AppText>Sign up with one of the following options</AppText>
+            <AppText>{title}</AppText>
             <View style={styles.row}>
-                <OAuthOption iconName='facebook' />
-                <OAuthOption iconName='google' />
+                <OAuthOption iconName={icon1} />
+                <OAuthOption iconName={icon2} />
             </View>
         </View>
 
