@@ -29,7 +29,7 @@ const ConfirmEmailScreen = ({ navigation, route }) => {
                 <AppButton title='Continue to Login' style={styles.btn} />
             </View>
             <TouchableOpacity style={{ position: "absolute", bottom: 20 }}>
-                <AppText>Didn't recieve it? Resend Email</AppText>
+                <AppText>Didn't receive it? Resend Email</AppText>
             </TouchableOpacity>
 
         </View>

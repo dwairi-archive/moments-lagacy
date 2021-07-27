@@ -1,13 +1,13 @@
-import { useTheme } from '@react-navigation/native';
-import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {useTheme} from '@react-navigation/native';
+import React, {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import {ScrollView} from 'react-native-gesture-handler';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import AppButton from '../components/shared/AppButton';
 import AppText from '../components/shared/AppText';
 import AuthTextInput from '../components/shared/AuthTextInput';
 import OAuthOptions from '../components/SignUpScreen/OAuthOptions';
-import { validateEmail } from '../validation/EmailValidation';
+import {validateEmail} from '../validation/EmailValidation';
 
 
 const LoginScreen = ({ navigation, route }) => {
@@ -18,12 +18,8 @@ const LoginScreen = ({ navigation, route }) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    useEffect(() => {
-        console.log(email);
-    }, [email]);
-
     return (
-        <SafeAreaView style={styles.contianer}>
+        <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollView}>
                 <AppText b style={styles.header}>Login</AppText>
                 <OAuthOptions
@@ -60,7 +56,7 @@ const LoginScreen = ({ navigation, route }) => {
 };
 
 const getStyles = colors => StyleSheet.create({
-    contianer: {
+    container: {
         flex: 1,
     },
     scrollView: {
