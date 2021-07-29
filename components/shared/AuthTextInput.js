@@ -24,7 +24,7 @@ const AuthTextInput = props => {
                 keyboardType={keyboardType}
                 autoCapitalize='none'
             />
-            {blurred && <Validation message={validationMsg} validationTest={validationTest} value={value} />}
+            {(blurred || (secure && value.length !== 0)) && <Validation message={validationMsg} validationTest={validationTest} value={value} />}
         </View>
     );
 };
