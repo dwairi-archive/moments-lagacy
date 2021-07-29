@@ -9,7 +9,7 @@ const Validation = props => {
     const { colors } = useTheme();
     const styles = getStyles(colors);
 
-    if (validationTest !== undefined && !validationTest(value)) {
+    if (validationTest && !validationTest(value)) {
         return (
             <AppText c style={styles.text}>{message}</AppText>
         );
