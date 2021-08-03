@@ -37,7 +37,7 @@ const SignUpScreen = ({navigation, route}) => {
                 Alert.alert(e.message);
             }).then(() => {
                 if (!err) {
-                    navigation.navigate('ConfirmEmailScreen');
+                    navigation.navigate('ConfirmEmailScreen', {email: email});
                 }
             });
         }
