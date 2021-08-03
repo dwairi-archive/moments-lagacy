@@ -2,10 +2,12 @@ import {LOGIN_USER} from "../ACTIONS";
 
 const initialState = {
     accessToken: null,
-    refreshToken: null
+    refreshToken: null,
+    isLoggedIn: false,
+    isLoading: false
 };
 
-const TokensReducer = (state = initialState, action) => {
+const AuthReducer = (state = initialState, action) => {
         switch (action.type) {
             case LOGIN_USER:
                 console.log('FROM REDUCER', action)
@@ -15,4 +17,4 @@ const TokensReducer = (state = initialState, action) => {
         }
 };
 
-export default TokensReducer;
+export default AuthReducer;

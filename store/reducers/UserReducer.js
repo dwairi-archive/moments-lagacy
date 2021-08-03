@@ -1,4 +1,4 @@
-import {REGISTER_USER} from "../ACTIONS";
+import {LOGIN_USER} from "../ACTIONS";
 
 const initialState = {
     user: null
@@ -6,7 +6,7 @@ const initialState = {
 
 const UserReducer = (state = initialState, action) => {
     switch (action.type) {
-        case REGISTER_USER:
+        case LOGIN_USER:
             console.log(action.user);
             return {user: action.user};
         default:

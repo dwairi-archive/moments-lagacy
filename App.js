@@ -4,11 +4,11 @@ import React from 'react';
 import { enableScreens } from 'react-native-screens';
 import { Provider } from 'react-redux';
 import { applyMiddleware, combineReducers, createStore } from 'redux';
-import NewsFeedStack from './navigation/NewsFeedStack';
+import RootStack from './navigation/RootStack';
 import PostReducer from './store/reducers/PostReducer';
 import ReduxThunk from 'redux-thunk';
 import UserReducer from "./store/reducers/UserReducer";
-import TokensReducer from "./store/reducers/TokensReducer";
+import AuthReducer from "./store/reducers/AuthReducer";
 
 enableScreens();
 
@@ -17,7 +17,7 @@ export default function App() {
   const rootReducer = combineReducers({
       posts: PostReducer,
       user: UserReducer,
-      tokens: TokensReducer
+      auth: AuthReducer
   });
 
   const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
@@ -26,7 +26,7 @@ export default function App() {
     <Provider store={store}>
       <NavigationContainer theme={DefaultTheme}>
           <StatusBar style='auto'/>
-          <NewsFeedStack />
+          <RootStack />
       </NavigationContainer>
     </Provider>
   );

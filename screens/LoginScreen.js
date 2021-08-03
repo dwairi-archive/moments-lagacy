@@ -23,16 +23,17 @@ const LoginScreen = ({navigation, route}) => {
     const dispatch = useDispatch();
 
     const tryLogin = () => {
-        let err = false;
-
         dispatch(login(email, password))
             .catch((e) => {
-                err = true;
-                Alert.alert(e.message);
-            })
-            .then(() => {
-                if (!err) {
-                    navigation.navigate('NewsFeedScreen');
+                if (e.status === 'Your email has not been authenticated') {
+                    Alert.alert(e.message, null, [
+                        {
+                            text: 'Resend Confirmation Email'
+                        },
+                        {text: 'Cancel'}
+                    ]);
+                } else {
+                    Alert.alert(e.message);
                 }
             });
     };
