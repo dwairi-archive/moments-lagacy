@@ -6,8 +6,7 @@ import SignUpScreen from '../screens/SignUpScreen';
 import ConfirmEmailScreen from "../screens/ConfirmEmailScreen";
 import LoginScreen from '../screens/LoginScreen';
 import {useSelector} from "react-redux";
-import {View} from "react-native";
-import AppText from "../components/shared/AppText";
+import SplashScreen from "../screens/SplashScreen";
 
 
 const Stack = createStackNavigator();
@@ -16,11 +15,7 @@ const HomeStack = () => {
     const isLoading = useSelector(state => state.auth.isLoading);
 
     if (isLoading) {
-        return (
-            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-                <AppText>Loading...</AppText>
-            </View>
-        );
+        return <SplashScreen />;
     }
 
     return (

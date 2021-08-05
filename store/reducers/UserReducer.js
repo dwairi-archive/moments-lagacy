@@ -6,9 +6,9 @@ const initialState = {
 
 const UserReducer = (state = initialState, action) => {
     switch (action.type) {
-        case LOGIN_USER:
-            console.log(action.user);
-            return {user: action.user};
+        // case LOGIN_USER:
+        //     console.log(action.user);
+        //     return {user: action.user};
         default:
             return state;
     }

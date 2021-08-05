@@ -1,8 +1,9 @@
-import {LOGIN_USER} from "../../ACTIONS";
+import {LOAD_TOKENS, LOGIN_USER} from "../../ACTIONS";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const login = (email, password) => {
     return async dispatch => {
-        const response = await fetch(`http://172.17.0.1:8080/login`, {
+        const response = await fetch(`http://172.32.181.105:8080/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
@@ -19,14 +20,30 @@ export const login = (email, password) => {
             throw error;
         }
 
+        await saveTokensToLocalStorage({
+            accessToken: responseData['accessToken'],
+            refreshToken: responseData['refreshToken'],
+            expiresAt: responseData['expiresAt']
+        });
+
         dispatch({
             type: LOGIN_USER,
             payload: {
                 accessToken: responseData['accessToken'],
                 refreshToken: responseData['refreshToken'],
+                expiresAt: responseData['expiresAt'],
                 isLoggedIn: true,
                 isLoading: false
             }
         });
     };
+};
+
+const saveTokensToLocalStorage = async (tokens) => {
+    try {
+        const tokensJSON = JSON.stringify(tokens);
+        await AsyncStorage.setItem('tokens', tokensJSON);
+    } catch (e) {
+        console.log(e);
+    }
 };

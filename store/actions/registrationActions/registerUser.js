@@ -1,6 +1,6 @@
 export const registerUser = user => {
     return async () => {
-        const response = await fetch(`http://172.17.0.1:8080/registration`, {
+        const response = await fetch(`http://172.32.181.105:8080/registration`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

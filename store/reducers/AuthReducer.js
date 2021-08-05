@@ -1,20 +1,27 @@
-import {LOGIN_USER} from "../ACTIONS";
+import {LOAD_TOKENS, LOGIN_FAILED, LOGIN_USER} from "../ACTIONS";
 
 const initialState = {
     accessToken: null,
     refreshToken: null,
+    expiresAt: null,
     isLoggedIn: false,
-    isLoading: false
+    isLoading: true
 };
 
 const AuthReducer = (state = initialState, action) => {
-        switch (action.type) {
-            case LOGIN_USER:
-                console.log('FROM REDUCER', action)
-                return {...action.payload};
-            default:
-                return state;
-        }
+    switch (action.type) {
+        case LOGIN_USER:
+            return {...action.payload};
+        case LOGIN_FAILED:
+            return {
+                accessToken: null,
+                refreshToken: null,
+                isLoggedIn: false,
+                isLoading: false
+            };
+        default:
+            return state;
+    }
 };
 
 export default AuthReducer;
