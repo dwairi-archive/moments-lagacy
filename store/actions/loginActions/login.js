@@ -23,12 +23,14 @@ export const login = (email, password) => {
         await saveTokensToLocalStorage({
             accessToken: responseData['accessToken'],
             refreshToken: responseData['refreshToken'],
-            expiresAt: responseData['expiresAt']
+            expiresAt: responseData['expiresAt'],
+            email: responseData['email']
         });
 
         dispatch({
             type: LOGIN_USER,
             payload: {
+                email: responseData['email'],
                 accessToken: responseData['accessToken'],
                 refreshToken: responseData['refreshToken'],
                 expiresAt: responseData['expiresAt'],

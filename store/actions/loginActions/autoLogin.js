@@ -6,15 +6,15 @@ export const autoLogin = () => {
         try {
             const tokens = JSON.parse(await AsyncStorage.getItem('tokens'));
             if (validateTokens(tokens)) {
-                const {accessToken, refreshToken, expiresAt} = tokens;
+                const {accessToken, refreshToken, expiresAt, email} = tokens;
                 if (isTokenExpired(expiresAt)) {
                     console.log("ACCESS TOKEN EXPIRED");
                     const refreshedTokens = await refreshExpiredToken(refreshToken);
                     await saveItemToLocalStorage(refreshedTokens);
-                    const loginAction = getLoginAction(refreshedTokens.accessToken, refreshToken, refreshedTokens.expiresAt);
+                    const loginAction = getLoginAction(email, refreshedTokens.accessToken, refreshToken, refreshedTokens.expiresAt);
                     dispatch(loginAction);
                 } else {
-                    const loginAction = getLoginAction(accessToken, refreshToken, expiresAt);
+                    const loginAction = getLoginAction(email, accessToken, refreshToken, expiresAt);
                     dispatch(loginAction);
                 }
             }
@@ -69,10 +69,11 @@ const saveItemToLocalStorage = async item => {
     }
 };
 
-const getLoginAction = (accessToken, refreshToken, expiresAt) => {
+const getLoginAction = (email, accessToken, refreshToken, expiresAt) => {
     return {
         type: LOGIN_USER,
         payload: {
+            email: email,
             accessToken: accessToken,
             refreshToken: refreshToken,
             expiresAt: expiresAt,

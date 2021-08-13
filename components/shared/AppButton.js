@@ -21,7 +21,7 @@ const getStyles = (colors, titleSize) => StyleSheet.create({
     container: {
         height: 40,
         backgroundColor: colors.primary,
-        borderRadius: 10,
+        borderRadius: 5,
         justifyContent: 'center',
         alignItems: 'center',
         shadowOpacity: 0.2,

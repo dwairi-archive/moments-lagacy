@@ -1,6 +1,7 @@
 import {LOAD_TOKENS, LOGIN_FAILED, LOGIN_USER} from "../ACTIONS";
 
 const initialState = {
+    email: '',
     accessToken: null,
     refreshToken: null,
     expiresAt: null,

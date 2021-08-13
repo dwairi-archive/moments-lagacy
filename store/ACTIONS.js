@@ -4,3 +4,5 @@ export const REGISTER_USER = 'REGISTER_USER';
 export const LOGIN_USER = 'LOGIN_USER';
 export const LOGIN_FAILED = 'LOGIN_FAILED';
 export const LOAD_TOKENS = 'LOAD_TOKENS';
+export const LOAD_USER = 'LOAD_USER';
+export const UPDATE_PROFILE_PICTURE = 'UPDATE_USER_DETAILS';

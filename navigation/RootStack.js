@@ -7,6 +7,8 @@ import ConfirmEmailScreen from "../screens/ConfirmEmailScreen";
 import LoginScreen from '../screens/LoginScreen';
 import {useSelector} from "react-redux";
 import SplashScreen from "../screens/SplashScreen";
+import UserProfileScreen from "../screens/UserProfileScreen";
+import UserDetailsScreen from "../screens/UserDetailsScreen";
 
 
 const Stack = createStackNavigator();
@@ -30,9 +32,11 @@ const HomeStack = () => {
                     </>
                     :
                     <>
+                        <Stack.Screen name="UserProfileScreen" component={UserProfileScreen} />
                         <Stack.Screen name="NewsFeedScreen" component={NewsFeedScreen}
                                       options={{title: 'Moments', gestureEnabled: false, headerLeft: () => null}}/>
                         <Stack.Screen name="NewPostScreen" component={NewPostScreen} options={{title: 'Create Post'}}/>
+                        <Stack.Screen name='UserDetailsScreen' component={UserDetailsScreen} />
                     </>
             }
         </Stack.Navigator>
