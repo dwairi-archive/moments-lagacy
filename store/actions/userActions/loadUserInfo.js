@@ -1,24 +1,24 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {LOAD_USER} from "../../ACTIONS";
+import {BEARER, ERR_MSG, HOST_IP} from "../../../constants/constants";
 
 export const loadUserInfo = (email) => {
     return async (dispatch, getState) => {
         const accessToken = getState().auth.accessToken;
-        console.log(email);
-        const response = await fetch(`http://172.32.181.105:8080/users?email=${email}`, {
+        const response = await fetch(`${HOST_IP}/users/${email}`, {
             method: 'GET',
             headers: {
-                'Authorization': 'Bearer ' + accessToken
+                'Authorization': BEARER + accessToken
             }
         });
 
         if (!response.ok) {
-            console.log("ERROR: ", response.status);
-            return;
+            const err = await response.json();
+            throw new Error(err[ERR_MSG]);
         }
 
-        const responseData = await response.json();
-        console.log(responseData);
-        dispatch({type: LOAD_USER, payload: responseData});
+        const userInfo = await response.json();
+        console.log("LOADED USER INFO: ", userInfo);
+
+        dispatch({type: LOAD_USER, payload: userInfo});
     };
 };

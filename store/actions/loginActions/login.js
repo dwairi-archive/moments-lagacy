@@ -1,51 +1,29 @@
-import {LOAD_TOKENS, LOGIN_USER} from "../../ACTIONS";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import {ERR_MSG, HOST_IP, URL_ENCODED} from "../../../constants/constants";
+import {getLoginAction, saveAuthDataToLocalStorage} from "./common";
 
 export const login = (email, password) => {
     return async dispatch => {
-        const response = await fetch(`http://172.32.181.105:8080/login`, {
+        const response = await fetch(`${HOST_IP}/login`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                'Content-Type': URL_ENCODED
             },
-            body: 'username=' + email + '&' + 'password=' + password
+            body: `username=${email}&password=${password}`
         });
 
         const responseData = await response.json();
 
         if (!response.ok) {
-            let error = new Error(responseData['error_message']);
-            error.status = response.status;
-            console.log(response.status);
-            throw error;
+            const errMsg = responseData[ERR_MSG];
+            throw new Error(errMsg);
         }
 
-        await saveTokensToLocalStorage({
-            accessToken: responseData['accessToken'],
-            refreshToken: responseData['refreshToken'],
-            expiresAt: responseData['expiresAt'],
-            email: responseData['email']
-        });
+        const {email: responseEmail, accessToken, refreshToken, accessTokenExpiresAt} = responseData;
 
-        dispatch({
-            type: LOGIN_USER,
-            payload: {
-                email: responseData['email'],
-                accessToken: responseData['accessToken'],
-                refreshToken: responseData['refreshToken'],
-                expiresAt: responseData['expiresAt'],
-                isLoggedIn: true,
-                isLoading: false
-            }
-        });
+        await saveAuthDataToLocalStorage(responseEmail, accessToken, refreshToken, accessTokenExpiresAt);
+
+        const loginAction = getLoginAction(responseEmail, accessToken, refreshToken, accessTokenExpiresAt);
+        dispatch(loginAction);
+
     };
-};
-
-const saveTokensToLocalStorage = async (tokens) => {
-    try {
-        const tokensJSON = JSON.stringify(tokens);
-        await AsyncStorage.setItem('tokens', tokensJSON);
-    } catch (e) {
-        console.log(e);
-    }
 };

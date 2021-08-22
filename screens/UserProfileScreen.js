@@ -17,17 +17,12 @@ const UserProfileScreen = ({navigation, route}) => {
 
     const dispatch = useDispatch();
 
-
-
     const userEmail = useSelector(state => state.auth.email);
-
 
     useEffect(() => {
         dispatch(loadUserInfo(userEmail));
         setLoading(false);
     }, [userEmail]);
-
-
 
     const firstName = useSelector(state => state.user.user?.firstName);
     const lastName = useSelector(state => state.user.user?.lastName);

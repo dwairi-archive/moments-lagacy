@@ -1,40 +1,37 @@
-import {LOGIN_FAILED, LOGIN_USER} from "../../ACTIONS";
+import {LOGIN_FAILED} from "../../ACTIONS";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {AUTH_DATA, BEARER, ERR_MSG, HOST_IP} from "../../../constants/constants";
+import {getLoginAction, saveAuthDataToLocalStorage} from "./common";
 
 export const autoLogin = () => {
     return async dispatch => {
-        try {
-            const tokens = JSON.parse(await AsyncStorage.getItem('tokens'));
-            if (validateTokens(tokens)) {
-                const {accessToken, refreshToken, expiresAt, email} = tokens;
-                if (isTokenExpired(expiresAt)) {
-                    console.log("ACCESS TOKEN EXPIRED");
-                    const refreshedTokens = await refreshExpiredToken(refreshToken);
-                    await saveItemToLocalStorage(refreshedTokens);
-                    const loginAction = getLoginAction(email, refreshedTokens.accessToken, refreshToken, refreshedTokens.expiresAt);
-                    dispatch(loginAction);
-                } else {
-                    const loginAction = getLoginAction(email, accessToken, refreshToken, expiresAt);
-                    dispatch(loginAction);
-                }
+        const authData = JSON.parse(await AsyncStorage.getItem(AUTH_DATA));
+        if (validateAuthData(authData)) {
+            const {accessToken, refreshToken, accessTokenExpiresAt, email} = authData;
+            await checkUser(email);
+            if (isTokenExpired(accessTokenExpiresAt)) {
+                console.log("ACCESS TOKEN EXPIRED");
+                const refreshedAuthData = await refreshExpiredToken(refreshToken);
+                await saveAuthDataToLocalStorage(email, accessToken, refreshToken, accessTokenExpiresAt);
+                const loginAction = getLoginAction(email, refreshedAuthData.accessToken, refreshToken, refreshedAuthData.accessTokenExpiresAt);
+                dispatch(loginAction);
+            } else {
+                const loginAction = getLoginAction(email, accessToken, refreshToken, accessTokenExpiresAt);
+                dispatch(loginAction);
             }
-            else {
-                dispatch({type: LOGIN_FAILED});
-            }
-        } catch (e) {
-            console.log(e);
+        } else {
             dispatch({type: LOGIN_FAILED});
         }
     }
 };
 
-const validateTokens = tokens => {
-    // return false if the tokens are not valid.
-    if (!tokens) {
+const validateAuthData = authData => {
+    // returns false if the tokens are not valid.
+    if (!authData) {
         return false;
     }
-    const {accessToken, refreshToken, expiresAt} = tokens;
-    return !!(accessToken && refreshToken && expiresAt);
+    const {accessToken, refreshToken, accessTokenExpiresAt, email} = authData;
+    return !!(accessToken && refreshToken && accessTokenExpiresAt && email);
 };
 
 const isTokenExpired = expiresAt => {
@@ -43,52 +40,27 @@ const isTokenExpired = expiresAt => {
 };
 
 const refreshExpiredToken = async (refreshToken) => {
-    const response = await fetch(`http://172.32.181.105:8080/token/refresh`, {
+    const response = await fetch(`${HOST_IP}/token/refresh`, {
         method: 'POST',
         headers: {
-            'Authorization': 'Bearer ' + refreshToken
+            'Authorization': BEARER + refreshToken
         }
     });
 
     if (!response.ok) {
-        const error = await response.json();
-        console.log(error);
         throw new Error("Something went wrong while trying to refresh...");
     }
 
     return await response.json();
 };
 
-const saveItemToLocalStorage = async item => {
-    try {
-        const itemJSON = JSON.stringify(item);
-        await AsyncStorage.setItem('tokens', itemJSON);
-    } catch (e) {
-        console.log(e);
-        throw new Error("Async Storage Error!");
+const checkUser = async (email) => {
+    //check user state ..
+    const response = await fetch(`${HOST_IP}/users/${email}`);
+
+    if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err[ERR_MSG]);
     }
 };
-
-const getLoginAction = (email, accessToken, refreshToken, expiresAt) => {
-    return {
-        type: LOGIN_USER,
-        payload: {
-            email: email,
-            accessToken: accessToken,
-            refreshToken: refreshToken,
-            expiresAt: expiresAt,
-            isLoggedIn: true,
-            isLoading: false
-        }
-    };
-};
-
-
-
-
-
-
-
-
-
 

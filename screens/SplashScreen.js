@@ -1,8 +1,9 @@
 import React, {useEffect} from "react";
-import {ActivityIndicator, View} from 'react-native';
+import {ActivityIndicator, Alert, View} from 'react-native';
 import {useTheme} from "@react-navigation/native";
 import {useDispatch} from "react-redux";
 import {autoLogin} from "../store/actions/loginActions/autoLogin";
+import {LOGIN_FAILED} from "../store/ACTIONS";
 
 const SplashScreen = () => {
 
@@ -10,7 +11,10 @@ const SplashScreen = () => {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        dispatch(autoLogin());
+        dispatch(autoLogin()).catch(e => {
+            Alert.alert(e.message);
+            dispatch({type: LOGIN_FAILED})
+        });
     }, [dispatch]);
 
     return (

@@ -1,10 +1,10 @@
-import {LOAD_TOKENS, LOGIN_FAILED, LOGIN_USER} from "../ACTIONS";
+import {LOGIN_FAILED, LOGIN_USER} from "../ACTIONS";
 
 const initialState = {
     email: '',
     accessToken: null,
     refreshToken: null,
-    expiresAt: null,
+    accessTokenExpiresAt: null,
     isLoggedIn: false,
     isLoading: true
 };
