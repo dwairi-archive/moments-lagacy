@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     container: {
         width: '100%',
         padding: 10,
-        borderTopWidth: 1,
+        //borderTopWidth: 1,
         borderColor: '#ccc'
     },
     header: {

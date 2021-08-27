@@ -6,13 +6,13 @@ import AppText from './AppText';
 
 const AppButton = props => {
 
-    const { title, onPress, style, titleSize, disabled } = props;
+    const { title, onPress, style, textStyle, titleSize, disabled } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors, titleSize);
 
     return (
         <TouchableOpacity style={{ ...styles.container, ...style }} onPress={onPress} disabled={disabled}>
-            <AppText c b style={styles.title}>{title}</AppText>
+            <AppText c style={{...styles.title, ...textStyle}}>{title}</AppText>
         </TouchableOpacity>
     );
 };

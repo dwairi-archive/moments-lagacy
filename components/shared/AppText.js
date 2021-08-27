@@ -4,7 +4,7 @@ import { useTheme } from "@react-navigation/native";
 
 const AppText = props => {
 
-    const { children, style, outerViewStyle, b, c, h1, h2, h3 } = props;
+    const { children, style, b, c, h1, h2, h3 } = props;
     const { colors } = useTheme();
     const styles = getStyles(colors.text, b, c, h1, h2, h3);
     return <Text style={{ ...styles.text, ...style }}>{children}</Text>
@@ -15,7 +15,7 @@ const getStyles = (color, b, c, h1, h2, h3) => StyleSheet.create({
     text: {
         color: color,
         fontSize: h1 ? 20 : h2 ? 18 : h3 ? 16 : 14,
-        fontWeight: b ? 'bold' : 'normal',
+        fontWeight: b ? '500' : 'normal',
         textAlign: c ? 'center' : 'auto'
     }
 });

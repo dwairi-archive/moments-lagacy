@@ -2,6 +2,7 @@ import {LOGIN_FAILED} from "../../ACTIONS";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {AUTH_DATA, BEARER, ERR_MSG, HOST_IP} from "../../../constants/constants";
 import {getLoginAction, saveAuthDataToLocalStorage} from "./common";
+import {loadUserInfo} from "../userActions/loadUserInfo";
 
 export const autoLogin = () => {
     return async dispatch => {
@@ -14,12 +15,15 @@ export const autoLogin = () => {
                 const refreshedAuthData = await refreshExpiredToken(refreshToken);
                 await saveAuthDataToLocalStorage(email, accessToken, refreshToken, accessTokenExpiresAt);
                 const loginAction = getLoginAction(email, refreshedAuthData.accessToken, refreshToken, refreshedAuthData.accessTokenExpiresAt);
+                dispatch(loadUserInfo(email));
                 dispatch(loginAction);
             } else {
                 const loginAction = getLoginAction(email, accessToken, refreshToken, accessTokenExpiresAt);
+                await dispatch(loadUserInfo(email));
                 dispatch(loginAction);
             }
         } else {
+            await AsyncStorage.removeItem(AUTH_DATA);
             dispatch({type: LOGIN_FAILED});
         }
     }
@@ -60,6 +64,7 @@ const checkUser = async (email) => {
 
     if (!response.ok) {
         const err = await response.json();
+        await AsyncStorage.removeItem(AUTH_DATA);
         throw new Error(err[ERR_MSG]);
     }
 };

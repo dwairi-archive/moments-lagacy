@@ -7,11 +7,12 @@ export const loadUserInfo = (email) => {
         const response = await fetch(`${HOST_IP}/users/${email}`, {
             method: 'GET',
             headers: {
-                'Authorization': BEARER + accessToken
+                // 'Authorization': BEARER + accessToken
             }
         });
 
         if (!response.ok) {
+            console.log("ERROR WHILE LOADING USER INFO!");
             const err = await response.json();
             throw new Error(err[ERR_MSG]);
         }

@@ -1,6 +1,7 @@
 import * as firebase from "firebase";
 import uuid from "uuid";
 import {loadUserInfo} from "./loadUserInfo";
+import {BEARER, HOST_IP} from "../../../constants/constants";
 
 
 export const updateProfilePicture = (uri) => {
@@ -33,13 +34,13 @@ export const updateProfilePicture = (uri) => {
 };
 
 const sendImageUrlToApi = async (imageUrl, accessToken) => {
-    const response = await fetch(`http://172.32.181.105:8080/user_details/profile_picture`, {
-       method: 'PATCH',
+    const response = await fetch(`${HOST_IP}/details/profile_pictures`, {
+       method: 'POST',
        headers: {
            'Content-Type': 'application/json',
-           'Authorization': 'Bearer ' + accessToken
+           'Authorization': `${BEARER}${accessToken}`
        },
-        body: JSON.stringify({'url': imageUrl})
+        body: JSON.stringify({'pictureUrl': imageUrl})
     });
 
     if (!response.ok) {

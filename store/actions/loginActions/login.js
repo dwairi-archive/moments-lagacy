@@ -1,5 +1,6 @@
 import {ERR_MSG, HOST_IP, URL_ENCODED} from "../../../constants/constants";
 import {getLoginAction, saveAuthDataToLocalStorage} from "./common";
+import {loadUserInfo} from "../userActions/loadUserInfo";
 
 export const login = (email, password) => {
     return async dispatch => {
@@ -23,6 +24,7 @@ export const login = (email, password) => {
         await saveAuthDataToLocalStorage(responseEmail, accessToken, refreshToken, accessTokenExpiresAt);
 
         const loginAction = getLoginAction(responseEmail, accessToken, refreshToken, accessTokenExpiresAt);
+        await dispatch(loadUserInfo(email));
         dispatch(loginAction);
 
     };
